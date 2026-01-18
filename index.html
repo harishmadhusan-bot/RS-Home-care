@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RS Home Care</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* ✅ FIX: prevent white bar / horizontal scroll on mobile */
+html, body{
+  width:100%;
+  overflow-x:hidden;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  color:#333;
+  scroll-behavior:smooth;
+  background:url('oldagecare-bg.jpg') no-repeat center center fixed;
+  background-size:cover;
+  position:relative;
+}
+
+/* ✅ FIX: iOS Safari background fixed gap */
+@media (max-width: 768px){
+  body{
+    background-attachment:scroll;
+  }
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(245,249,255,0.8);
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,#96ceff,#8cffbc);
+  text-align:center;
+  padding:60px 20px;
+}
+header img{max-width:140px;margin-bottom:15px}
+header h1{font-size:2.8em;color:#243879}
+header p{font-size:1.2em;margin-bottom:20px}
+.cta{
+  background:#fff;
+  color:#0f4c81;
+  padding:12px 28px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.rs-nav{
+  position:sticky;
+  top:0;
+  background:#fff;
+  z-index:1000;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+.nav-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.nav-brand img{
+  height:42px;
+}
+
+/* Desktop menu */
+.nav-menu{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.nav-menu a{
+  text-decoration:none;
+  color:#0f4c81;
+  font-weight:500;
+}
+
+/* Action buttons */
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.get-care{
+  font-weight:600;
+}
+
+.nav-btn{
+  background:#2ecc71;
+  color:#fff !important;
+  padding:8px 18px;
+  border-radius:30px;
+  font-weight:600;
+}
+
+/* Mobile */
+.nav-toggle{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px){
+  .nav-actions{
+    display:none; /* hide desktop buttons */
+  }
+
+  .nav-toggle{
+    display:block;
+  }
+
+  .nav-menu{
+    position:absolute;
+    top:64px;
+    left:0;
+    width:100%;
+    background:#fff;
+    flex-direction:column;
+    gap:0;
+    display:none;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+  }
+
+  .nav-menu a{
+    padding:14px;
+    border-bottom:1px solid #eee;
+  }
+
+  .nav-menu.show{
+    display:flex;
+  }
+}
+
+.header-buttons{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+
+.appointment-btn{
+  display:inline-block;
+  background:#2ecc71;
+  color:#fff;
+  padding:12px 28px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+  transition:.3s;
+}
+
+.appointment-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 25px rgba(0,0,0,.25);
+}
+
+/* SECTIONS */
+section{padding:70px 10%}
+h2{text-align:center;color:#4b8fca;margin-bottom:30px}
+
+/* ABOUT */
+.about{
+  max-width:800px;
+  margin:auto;
+  text-align:center;
+  animation:fadeUp 1.2s ease;
+}
+
+/* SERVICES */
+.services-marquee{
+  overflow:hidden;
+  width:100%; /* ✅ FIX */
+  background:rgba(245,249,255,0.6);
+  padding:20px 0;
+}
+.services-track{
+  display:flex;
+  gap:20px;
+  width:max-content;
+  animation:marquee 40s linear infinite;
+}
+.services-track .card{
+  width:220px;
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,0.1);
+}
+.services-track img{width:100%;height:150px;object-fit:cover}
+.services-track p{text-align:center;font-size:14px;padding:10px}
+
+/* WORK */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  background:#fff;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  transition:.3s;
+   cursor:pointer;
+}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;height:200px;object-fit:cover}
+.card p{padding:15px;font-size:14px}
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card-link .card {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-link:hover .card {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+
+.card-link:focus-visible .card {
+  outline: 3px solid #2ecc71;
+  outline-offset: 4px;
+}
+/* CONTACT */
+#contact{
+  padding:90px 20px;
+  display:flex;
+  justify-content:center;
+}
+.contact-box{
+  max-width:1100px;
+  height:100%;
+  width:100%;
+  background:linear-gradient(135deg,#0f4c81,#123f6d);
+  color:#fff;
+  border-radius:24px;
+  padding:55px;
+  display:flex;
+  gap:50px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+.contact-details{flex:1}
+.contact-details p{font-size:13.5px;margin-bottom:10px}
+.contact-form{flex:1}
+
+/* FORM */
+.form-group{position:relative;margin-bottom:18px}
+.form-group input,.form-group textarea{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:none;
+}
+.form-group label{
+  position:absolute;
+  top:50%;
+  left:14px;
+  transform:translateY(-50%);
+  font-size:13px;
+  color:#666;
+  transition:.3s;
+}
+.form-group input:focus+label,
+.form-group textarea:focus+label,
+.form-group input:not(:placeholder-shown)+label,
+.form-group textarea:not(:placeholder-shown)+label{
+  top:-6px;
+  font-size:11px;
+  background:#fff;
+  padding:0 6px;
+}
+.contact-form button{
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background:#2ecc71;
+  color:#fff;
+  text-align:center;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+  margin-right:10px;
+}
+.contact-form .view-agreement{
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background:#3498db;
+  color:#fff;
+  text-align:center;
+  font-weight:600;
+  text-decoration:none;
+  display:inline-block;
+  margin-right:10px;
+}
+
+/* AGREEMENT CHECKBOX */
+.form-group.agreement {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin-bottom:10px;
+  font-size:13px;
+}
+
+/* FLOATING BUTTONS */
+.fab{
+  position:fixed;
+  right:20px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:26px;
+  z-index:99999; /* ✅ FIX: always on top */
+}
+.fab.whatsapp{bottom:20px;background:#25d366}
+.fab.call{bottom:90px;background:#0f4c81}
+a.whatsapp,
+a.call,
+a.whatsapp:hover,
+a.call:hover,
+a.whatsapp:focus,
+a.call:focus {
+  text-decoration: none;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:none}
+}
+@keyframes marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .contact-box{flex-direction:column;padding:40px 25px}
+  .contact-form button,.contact-form .view-agreement{
+    width:100%;
+    margin-bottom:10px;
+  }
+}
+/* ✅ Dropdown + time row styling (matches your form fields) */
+.form-group select{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  font-family:'Poppins',sans-serif;
+}
+
+/* ✅ Modern Time Field Styling */
+.time-row{
+  display:flex;
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.time-row .form-group{
+  flex:1;
+  position:relative;
+}
+
+/* Time input base */
+.time-row input[type="time"]{
+  width:100%;
+  padding:15px 14px 15px 44px; /* space for icon */
+  border-radius:14px;
+  border:none;
+  background:rgba(255,255,255,0.95);
+  font-family:'Poppins',sans-serif;
+  font-size:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  transition:.25s ease;
+  appearance:none;
+}
+
+/* Hover & focus */
+.time-row input[type="time"]:hover{
+  box-shadow:0 8px 24px rgba(0,0,0,0.12);
+}
+
+.time-row input[type="time"]:focus{
+  outline:none;
+  box-shadow:0 0 0 3px rgba(46,204,113,0.35),
+             0 10px 28px rgba(0,0,0,0.15);
+}
+
+/* Floating label */
+.time-row label{
+  position:absolute;
+  top:-8px;
+  left:14px;
+  background:#fff;
+  padding:0 6px;
+  font-size:11px;
+  color:#0f4c81;
+  font-weight:600;
+}
+
+/* Time icon */
+.time-row .form-group::before{
+  content:"⏰";
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:16px;
+  opacity:0.6;
+  pointer-events:none;
+}
+
+/* Mobile: stack From / To */
+@media (max-width:768px){
+  .time-row{
+    flex-direction:column;
+  }
+}
+.rs-footer {
+  text-align:center;
+  padding:15px 10px;
+  font-size:13px;
+  color:#555;
+  background:#f8f9fa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="RS Home Care Logo">
+  <h1>RS Home Care</h1>
+  <p>Trusted Care • Comfort • Compassion</p>
+
+  <div class="header-buttons">
+    <a href="#contact" class="cta">Get Care Today</a>
+    <a href="appointment.html" class="appointment-btn">Book Appointment</a>
+  </div>
+</header>
+
+<nav class="rs-nav">
+  <div class="nav-inner">
+    <div class="nav-toggle" onclick="toggleNav()">☰</div>
+
+    <div class="nav-menu" id="navMenu">
+      <a href="#about" onclick="closeNav()">About</a>
+      <a href="#services" onclick="closeNav()">Services</a>
+      <a href="#work" onclick="closeNav()">Our Work</a>
+      <a href="#contact" onclick="closeNav()">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section id="about">
+  <h2>About Us</h2>
+  <div class="about">
+    <p>
+      RS Home Care is dedicated to delivering compassionate, professional, and personalized care that addresses the unique needs of every client.
+      We understand that each individual requires a different level of attention, support, and care, which is why our services are carefully tailored to ensure comfort,
+      dignity, and well-being. Our main branch in Theni and our second branch in Madurai allow us to provide accessible,
+      community-focused care to families across the region.
+    </p>
+    <p>
+      Under the guidance of our experienced management team, led by Subasini, we combine years of expertise with a deeply personal approach,
+      ensuring that every client feels valued, respected, and supported. From routine daily assistance to specialized healthcare support,
+      RS Home Care prioritizes safety, reliability, and the highest standards of professional care. Our team is trained to handle a wide range of needs,
+      including elderly care, post-hospital recovery, and chronic condition support,
+      making us a trusted partner for families seeking peace of mind and exceptional home care services.
+    </p>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="services-marquee">
+    <div class="services-track">
+      <div class="card"><img src="service1.jpg" alt=""><p><strong>Elderly Care:</strong> Daily assistance.</p></div>
+      <div class="card"><img src="service2.jpg" alt=""><p><strong>Home Nursing:</strong> Medication support.</p></div>
+      <div class="card"><img src="service3.jpg" alt=""><p><strong>Patient Care:</strong> Post-hospital care.</p></div>
+      <div class="card"><img src="childcare.jpg" alt=""><p><strong>Childcare:</strong> Reliable support.</p></div>
+      <div class="card"><img src="cooking.jpg" alt=""><p><strong>Cooking:</strong> Healthy meals.</p></div>
+      <div class="card"><img src="housework.jpg" alt=""><p><strong>House Work:</strong> Daily chores.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Our Care in Action</h2>
+  <div class="gallery">
+    <a href="compassionate-elderly-care.html" style="text-decoration:none;color:inherit;">
+  <div class="card">
+    <img src="elderly1.jpg" alt="Compassionate Elderly Home Care">
+    <p>Compassionate elderly home care.</p>
+  </div>
+</a>
+<a href="professional.html" class="card-link">
+  <div class="card">
+    <img src="elderly2.jpg" alt="Professional Caregivers at Work">
+    <p>Professional caregivers at work.</p>
+  </div>
+</a>
+    <div class="card"><img src="workers.jpg" alt=""><p>Our trained and trusted care team.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <div class="contact-details">
+      <h2>Contact Us</h2>
+      <h3>Main Branch</h3>
+      <p><strong>Phone:</strong> +91 9500041539</p>
+      <p><strong>Email:</strong> rshomecaretheniofficial@gmail.com</p>
+      <p><strong>Address:</strong> Bodinayakanur, Theni - 625513</p>
+      <p>----------------------------------------</p>
+      <h3>Second Branch</h3>
+      <p><strong>Phone:</strong> +91 7550052799</p>
+      <p><strong>Email:</strong> rshomecaremaduraiofficial@gmail.com</p>
+      <p><strong>Address:</strong> 2-3, 22/2 3rd street, Koodal Nagar, Madurai – 625 018.</p>
+    </div>
+
+    <div class="contact-form">
+      <form action="https://formsubmit.co/rshomecaremaduraiofficial@gmail.com" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_subject" value="New Enquiry – RS Home Care Website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://rshomecare.vercel.app/thankyou.html">
+
+        <div class="form-group">
+          <input type="text" name="Client Name" required placeholder=" ">
+          <label>Your Name</label>
+        </div>
+
+        <div class="form-group">
+          <input type="email" name="Client Email" required placeholder=" ">
+          <label>Your Email</label>
+        </div>
+
+        <div class="form-group">
+          <input type="text" name="Client Phone No" required placeholder=" ">
+          <label>Phone No</label>
+        </div>
+
+        <!-- ✅ Home Care Option (List Field) -->
+<div class="form-group">
+  <select name="Home Care Option" required>
+    <option value="" disabled selected>Select Home Care Option</option>
+    <option>Elderly Care</option>
+    <option>Patient Care</option>
+    <option>Home Nursing</option>
+    <option>Post Surgery Care</option>
+    <option>Baby / Mother Care</option>
+    <option>Attender Service</option>
+    <option>Cooking</option>
+    <option>House Work</option>
+    <option>Other</option>
+  </select>
+</div>
+
+<!-- ✅ Next Work Available Time (From / To) -->
+<div class="time-row">
+  <div class="form-group">
+    <input type="time" name="Next Work Available From" required placeholder=" ">
+    <label>Work From</label>
+  </div>
+
+  <div class="form-group">
+    <input type="time" name="Next Work Available To" required placeholder=" ">
+    <label>Work To</label>
+  </div>
+</div>
+
+        <div class="form-group">
+          <textarea name="Client Message" required placeholder=" "></textarea>
+          <label>How can we help you?</label>
+        </div>
+
+<div id="successMessage" style="
+  display:none;
+  margin-top:15px;
+  padding:14px;
+  border-radius:12px;
+  background:rgba(46,204,113,0.15);
+  color:#1e7e34;
+  font-size:14px;
+  font-weight:600;
+  text-align:center;
+">
+  ✅ Your enquiry is successfully submitted.<br>
+  Our team will contact you shortly.
+</div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <button type="submit">Send Enquiry</button>
+          <a href="agreements.html" target="_blank" class="view-agreement">View Agreement</a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script>
+const form = document.getElementById("enquiryForm");
+const successMsg = document.getElementById("successMessage");
+
+form.addEventListener("submit", function () {
+  // Show success message
+  successMsg.style.display = "block";
+
+  // Clear form after submit
+  setTimeout(() => {
+    form.reset();
+  }, 300);
+
+  // Hide message after 6 seconds (optional)
+  setTimeout(() => {
+    successMsg.style.display = "none";
+  }, 6000);
+});
+function toggleNav(){
+  document.getElementById("navMenu").classList.toggle("show");
+}
+function closeNav(){
+  document.getElementById("navMenu").classList.remove("show");
+}
+</script>
+
+<a href="https://wa.me/917550052799" class="fab whatsapp" aria-label="WhatsApp">💬</a>
+<a href="tel:+917550052799" class="fab call" aria-label="Call">📞</a>
+
+<footer class="rs-footer">
+  © 2026 RS Home Care Pvt Ltd
+</footer>
+
+</body>
+</html>

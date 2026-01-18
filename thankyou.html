@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Appointment Confirmed – RS Home Care</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+<style>
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f5f9ff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+}
+.box{
+  background:#fff;
+  padding:40px;
+  border-radius:20px;
+  max-width:460px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+img{max-width:120px;margin-bottom:15px}
+.info-box{
+  margin-top:20px;
+  background:#f5f9ff;
+  padding:20px;
+  border-radius:12px;
+  text-align:left;
+  font-size:14px;
+}
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+.info-row strong{min-width:120px}
+.info-row span{
+  flex:1;
+  text-align:right;
+  word-break:break-word;
+  white-space:pre-wrap;
+}
+button{
+  margin-top:22px;
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background:#2ecc71;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <img src="logo.png" alt="RS Home Care">
+  <h2>Appointment Submitted</h2>
+
+  <div id="clientInfo" class="info-box"></div>
+
+  <button id="downloadBtn">Download Confirmation PDF</button>
+</div>
+
+<script>
+const referenceNumber = sessionStorage.getItem("referenceNumber");
+const appointmentNumber = sessionStorage.getItem("appointmentNumber");
+const appointmentStatus = sessionStorage.getItem("appointmentStatus") || "Confirmed";
+
+const RS_PHONE = "+91 7550052799";
+const RS_EMAIL = "rshomecaremaduraiofficial@gmail.com";
+
+function formatTime(t){
+  if(!t) return "-";
+  const [h,m] = t.split(":");
+  const hour = parseInt(h, 10);
+  const ampm = hour >= 12 ? "PM" : "AM";
+  const hr = hour % 12 || 12;
+  return `${hr}:${m} ${ampm}`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const name    = sessionStorage.getItem("clientName");
+  const phone   = sessionStorage.getItem("clientPhone");
+  const email   = sessionStorage.getItem("clientEmail");
+  const address = sessionStorage.getItem("clientAddress");
+  const time    = sessionStorage.getItem("preferredTime");
+
+
+  // ✅ NEW: Appointment day from your form (Monday–Saturday)
+  const day     = sessionStorage.getItem("appointmentDay");
+
+  // ✅ If anything critical missing, send back
+  if(!name || !phone || !referenceNumber || !appointmentNumber){
+    alert("Appointment details missing. Please book appointment again.");
+    window.location.href = "index.html";
+    return;
+  }
+
+  // Show details
+  document.getElementById("clientInfo").innerHTML = `
+    <div class="info-row"><strong>Name</strong><span>${name}</span></div>
+    <div class="info-row"><strong>Phone</strong><span>${phone}</span></div>
+    <div class="info-row"><strong>Email</strong><span>${email || "-"}</span></div>
+    <div class="info-row"><strong>Address</strong><span>${address || "-"}</span></div>
+    <div class="info-row"><strong>Appointment No</strong><span>${appointmentNumber}</span></div>
+    <div class="info-row"><strong>Reference No</strong><span>${referenceNumber}</span></div>
+    <div class="info-row"><strong>Status</strong><span>${appointmentStatus}</span></div>
+  `;
+
+  document.getElementById("downloadBtn").addEventListener("click", generatePDF);
+
+  function generatePDF(){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF("p","mm","a4");
+
+    // This is the PDF generated date (today) — OK to keep as “Generated On”
+    const generatedOn = new Date().toLocaleDateString("en-GB",{
+      day:"2-digit",month:"long",year:"numeric"
+    });
+
+    // ✅ QR should contain booked day/time + IDs + client info
+    const trackerUrl =
+      `${window.location.origin}/tracker.html` +
+      `?ref=${encodeURIComponent(referenceNumber)}` +
+      `&appt=${encodeURIComponent(appointmentNumber)}` +
+      `&status=${encodeURIComponent(appointmentStatus)}` +
+      `&name=${encodeURIComponent(name)}` +
+      `&phone=${encodeURIComponent(phone)}` +
+      `&email=${encodeURIComponent(email || "")}` +
+      `&address=${encodeURIComponent(address || "")}` +
+      `&day=${encodeURIComponent(day || "")}` +
+      `&time=${encodeURIComponent(time || "")}` +
+      `&generatedOn=${encodeURIComponent(generatedOn)}`;
+
+    const qrUrl =
+      "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" +
+      encodeURIComponent(trackerUrl);
+
+    const logo = new Image();
+    logo.src = "logo.png";
+
+    logo.onload = () => {
+      doc.addImage(logo,"PNG",90,10,30,30);
+
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(16);
+      doc.setTextColor(0,0,0);
+      doc.text("RS HOME CARE",105,50,{align:"center"});
+
+      doc.setFontSize(11);
+      doc.setFont("helvetica","normal");
+      doc.text("Appointment Confirmation",105,57,{align:"center"});
+      doc.line(20,60,190,60);
+
+      body();
+    };
+
+    // if logo fails, still generate pdf
+    logo.onerror = () => body();
+
+    function body(){
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(12);
+      doc.text("Appointment Details",20,72);
+
+      doc.setFont("helvetica","normal");
+      doc.setFontSize(11);
+
+      let y = 82;
+      function row(label,value){
+        doc.text(label,20,y);
+        doc.text(":",70,y);
+        doc.text(String(value || "-"),75,y,{maxWidth:110});
+        y += 8;
+      }
+
+      row("Client Name", name);
+      row("Phone Number", phone);
+      row("Email Address", email);
+      row("Residential Address", address);
+      row("Appointment No", appointmentNumber);
+      row("Reference No", referenceNumber);
+      row("Status", appointmentStatus);
+      row("Generated On", generatedOn);
+
+      contentAndSignature(y + 8);
+    }
+
+    function contentAndSignature(startY){
+      doc.line(20,startY,190,startY);
+
+      doc.setFont("helvetica","normal");
+      doc.setFontSize(11);
+
+      const text =
+        "This document confirms your appointment with RS Home Care. " +
+        "Please keep this confirmation for your reference. " +
+        "Our team will contact you shortly to coordinate and confirm the service. " +
+        "Thank you for choosing RS Home Care.\n\n" +
+        "RS Home Care is committed to providing kind, reliable, and personalised home care services " +
+        "that help people live comfortably and independently in their own homes. Our caring approach " +
+        "focuses on treating every individual with respect, dignity, and compassion. We support daily " +
+        "living needs while building trusting relationships with clients and their families, ensuring " +
+        "care is always delivered with warmth, understanding, and genuine concern.";
+
+      const lines = doc.splitTextToSize(text,170);
+      doc.text(lines,20,startY+10);
+
+      const signY = startY + 10 + (lines.length * 6) + 12;
+
+      // Signature LEFT, QR RIGHT
+      const signX = 20;
+      const signTextY = signY + 8;
+
+      const qrBoxSize = 38;
+      const qrBoxX = 190 - qrBoxSize;
+      const qrBoxY = signY;
+
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(11);
+      doc.text("For RS Home Care", signX, signTextY);
+
+      doc.setFontSize(9);
+      doc.setFont("helvetica","normal");
+      doc.text("Scan and Track", qrBoxX + (qrBoxSize/2), qrBoxY - 2, {align:"center"});
+      doc.rect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize);
+
+      const qr = new Image();
+      qr.src = qrUrl;
+
+      qr.onload = () => {
+        doc.addImage(qr, "PNG", qrBoxX + 3, qrBoxY + 3, qrBoxSize - 6, qrBoxSize - 6);
+
+        const sign = new Image();
+        sign.src = "signature.png";
+
+        sign.onload = () => {
+          doc.addImage(sign, "PNG", signX, signTextY + 4, 60, 22);
+          footer(qrBoxY + qrBoxSize + 12);
+        };
+
+        sign.onerror = () => footer(qrBoxY + qrBoxSize + 12);
+      };
+
+      qr.onerror = () => footer(signY + 30);
+    }
+
+    function footer(y){
+      doc.line(20,y,190,y);
+      doc.setFontSize(10);
+      doc.setFont("helvetica","normal");
+
+      doc.text("RS Home Care Pvt Ltd",105,y+10,{align:"center"});
+      doc.text(`Phone: ${RS_PHONE} | Email: ${RS_EMAIL}`,105,y+16,{align:"center"});
+
+      doc.save(`RS_Home_Care_Appointment_${name.replace(/\s+/g,'_')}.pdf`);
+    }
+  }
+});
+</script>
+
+</body>
+</html>

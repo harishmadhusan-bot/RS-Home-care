@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RS Home Care – Digital Agreement</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* BODY */
+body{
+  font-family:'Poppins',sans-serif;
+  color:#333;
+  scroll-behavior:smooth;
+  background:url('oldagecare-bg.jpg') no-repeat center center fixed;
+  background-size:cover;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(245,249,255,0.8);
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,#96ceff,#8cffbc);
+  text-align:center;
+  padding:60px 20px;
+}
+header img{max-width:140px;margin-bottom:15px}
+header h1{font-size:2.8em;color:#243879}
+header p{font-size:1.2em;margin-bottom:20px}
+.cta{
+  background:#fff;
+  color:#0f4c81;
+  padding:12px 28px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* NAV */
+nav{
+  background:#fff;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+  position:sticky;
+  top:0;
+  z-index:2;
+}
+
+/* CONTAINER */
+.container{
+  max-width:720px;
+  margin:50px auto;
+  padding:0 15px;
+}
+
+/* HEADINGS */
+h2{
+  text-align:center;
+  color:#0f4c81;
+  margin-bottom:18px;
+}
+
+/* AGREEMENT SECTION */
+.agreement-section{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin:30px 0;
+}
+
+/* AGREEMENT CARD */
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:18px;
+  margin:15px auto;
+  box-shadow:0 15px 35px rgba(0,0,0,.08);
+  animation:fadeUp .6s ease;
+  max-width:420px;
+  width:100%;
+  text-align:center;
+}
+
+.agreement-section .card{
+  max-width:320px;
+}
+
+.card h3{
+  margin-bottom:15px;
+  color:#0f4c81;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+/* INPUTS */
+input,textarea{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid #ccc;
+  font-size:14px;
+  margin-top:12px;
+}
+
+/* BUTTON */
+button{
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+/* FILE UPLOAD */
+.file-wrap{
+  margin-top:14px;
+  position:relative;
+  cursor:pointer;
+}
+.file-wrap input{
+  opacity:0;
+  position:absolute;
+  inset:0;
+}
+.file-ui{
+  padding:16px;
+  border:2px dashed #0f4c81;
+  border-radius:14px;
+  text-align:center;
+  color:#0f4c81;
+  font-size:14px;
+  pointer-events:none; /* IMPORTANT */
+}
+
+/* CHECKBOX (INLINE FIX) */
+.checkbox{
+  margin-top:18px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:8px;
+  font-size:14px;
+}
+.checkbox input{
+  width:16px;
+  height:16px;
+  margin:0;
+  cursor:pointer;
+}
+
+/* ERROR */
+.error{
+  color:#e74c3c;
+  font-size:13px;
+  display:none;
+  text-align:center;
+  margin-top:10px;
+}
+
+/* SIGNATURE */
+.signature-box{
+  margin-top:20px;
+  border:2px dashed #2ecc71;
+  background: url('logo-light.png') no-repeat center;
+  background-size: 120px;
+  border-radius:14px;
+  padding:12px;
+}
+canvas{
+  width:100%;
+  height:160px;
+  background:#fff;
+  border-radius:12px;
+  touch-action:none;
+}
+.clear-btn{
+  margin-top:10px;
+  background:#e74c3c;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.modal-box{
+  background:#fff;
+  width:95%;
+  max-width:900px;
+  border-radius:16px;
+  overflow:hidden;
+}
+.modal-header{
+  background:#0f4c81;
+  color:#fff;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.modal-header span{
+  flex:1;
+  font-weight:600;
+}
+.modal-header button{
+  padding:6px 14px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  background:#2ecc71;
+  color:#fff;
+}
+.modal-header .close{
+  background:#e74c3c;
+}
+iframe{
+  width:100%;
+  height:75vh;
+  border:none;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  header h1{font-size:2.2em}
+  .agreement-section{
+    flex-direction:column;
+    align-items:center;
+  }
+}
+.rs-footer {
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 13px;
+  color: #555;
+  background: #f8f9fa;
+}
+.password-overlay{
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 99999;
+  padding: 20px;
+}
+
+
+.password-overlay.active {
+  display: flex;
+}
+
+.password-modal{
+  width: min(420px, 100%);
+  background: rgba(255,255,255,0.96);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.35);
+  animation: modalPop .35s ease forwards;
+}
+@keyframes modalPop{
+  from{ transform: translateY(14px) scale(.96); opacity: 0; }
+  to{ transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.password-modal h3{
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f4c81;
+  margin-bottom: 6px;
+}
+.password-modal p{
+  text-align: center;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+.password-modal input{
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(15,76,129,0.25);
+  outline: none;
+  transition: .2s;
+}
+.password-modal input:focus{
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
+}
+.password-actions{
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.password-modal button{
+  flex: 1;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: .25s;
+}
+.password-btn-primary{
+  background: linear-gradient(135deg,#1e3a8a,#2563eb);
+  color: #fff;
+}
+
+.password-btn-primary:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.password-btn-ghost{
+  background: rgba(15,76,129,0.08);
+  color: #0f4c81;
+}
+
+.password-btn-ghost:hover{
+  background: rgba(15,76,129,0.14);
+}
+
+.password-modal button:hover {
+  background: #0056b3;
+}
+
+#passwordError{
+  display: none;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #dc2626;
+  font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+  <header>
+  <img src="logo.png">
+  <h1>RS Home Care</h1>
+  <p>Trusted Care • Comfort • Compassion</p>
+  <h2> Agreements</h2>
+</header>
+
+<div class="container">
+
+<h2>Service Agreements</h2>
+
+<div class="agreement-section">
+
+  <div class="card">
+    <h3>Government Contract Form</h3>
+    <button onclick="requestPassword(
+      'Government Contract form final.pdf',
+      'Government Contract Form'
+    )">
+      View Agreement
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>RS Home Care English</h3>
+    <button onclick="requestPassword(
+      'RS Home Care English.pdf',
+      'RS Home Care English'
+    )">
+      View Agreement
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>RS Home Care Tamil</h3>
+    <button onclick="requestPassword(
+      'RS Home Care Tamil.pdf',
+      'RS Home Care Tamil'
+    )">
+      View Agreement
+    </button>
+  </div>
+
+</div>
+
+<h2>Digital Agreement Submission</h2>
+
+<div class="card">
+
+<input id="name" name="name" placeholder="Full Name" required>
+
+<input id="phone" name="phone" placeholder="Phone Number" required>
+
+<textarea id="message" name="message" rows="4" placeholder="Message"></textarea>
+
+<div class="file-wrap">
+  <div class="file-ui" id="fileLabel">
+    📎 Upload Image or PDF Agreement
+  </div>
+  <input 
+    type="file" 
+    id="doc"
+    accept=".pdf,.jpg,.jpeg,.png"
+    required
+    onchange="showFileName(this)">
+</div>
+
+<div id="filePreview"
+     style="margin-top:10px;font-size:14px;color:#0f4c81;"></div>
+
+<div class="signature-box">
+<p style="font-size:14px">Digital Signature</p>
+<canvas id="signature"></canvas>
+<button class="clear-btn" onclick="clearSignature()">Clear Signature</button>
+<p style="font-size:12px;color:#555;margin-top:8px">
+By signing above, I confirm that this digital signature is legally binding.
+</p>
+</div>
+
+<div class="checkbox">
+<input type="checkbox" id="agree">
+<label for="agree">I agree to the Service Agreement</label>
+</div>
+
+<div class="error" id="errorMsg">
+Please agree and sign before submitting
+</div>
+
+<br>
+<button onclick="submitForm()">Submit Agreement</button>
+
+</div>
+</div>
+<div class="modal" id="pdfModal">
+<div class="modal-box">
+<div class="modal-header">
+<span id="pdfTitle"></span>
+<button onclick="downloadPDF()">Download</button>
+<button class="close" onclick="closePDF()">✕</button>
+</div>
+<iframe id="pdfViewer"></iframe>
+</div>
+</div>
+<div id="passwordOverlay" class="password-overlay">
+  <div class="password-modal">
+    <h3>Secure Agreement Access</h3>
+
+    <p>
+      Enter the agreement password to continue.<br>
+      For access, contact RS Home Care.
+    </p>
+
+    <input
+      type="password"
+      id="passwordInput"
+      placeholder="Enter agreement password"
+      autocomplete="off"
+    >
+
+    <div id="passwordError">Incorrect password</div>
+
+    <div class="password-actions">
+      <button
+        class="password-btn-ghost"
+        type="button"
+        onclick="document.getElementById('passwordOverlay').classList.remove('active')">
+        Cancel
+      </button>
+
+      <button
+        class="password-btn-primary"
+        id="passwordSubmit"
+        type="button">
+        Continue
+      </button>
+    </div>
+
+    <p style="margin-top:14px;font-size:13px;color:#64748b;text-align:center;">
+      Phone: <strong>+91 7550052799</strong><br>
+      Email: <strong>rshomecaremaduraiofficial@gmail.com</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const PAGE_PASSWORD = "RShomecarepage";
+  const STORAGE_KEY = "agreement_access";
+
+  if (sessionStorage.getItem(STORAGE_KEY) === "true") return;
+
+  const overlay = document.createElement("div");
+  overlay.innerHTML = `
+    <style>
+      .rs-login-overlay{
+        position:fixed; inset:0;
+        display:flex; align-items:center; justify-content:center;
+        background: rgba(15, 23, 42, 0.60);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        z-index: 99999;
+        padding: 18px;
+        font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      }
+
+      .rs-login-card{
+        width: min(420px, 100%);
+        border-radius: 18px;
+        background: rgba(255,255,255,0.92);
+        box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+        overflow:hidden;
+        transform: translateY(10px);
+        opacity: 0;
+        animation: rsPop .35s ease forwards;
+      }
+
+      @keyframes rsPop{
+        to{ transform: translateY(0); opacity: 1; }
+      }
+
+      .rs-login-head{
+        padding: 18px 18px 14px 18px;
+        background: linear-gradient(135deg,#96ceff,#8cffbc);
+        color:#0f4c81;
+      }
+
+      .rs-login-title{
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0;
+      }
+      .rs-login-sub{
+        margin: 6px 0 0 0;
+        font-size: 13px;
+        color: rgba(15,76,129,0.85);
+        line-height: 1.35;
+      }
+
+      .rs-login-body{
+        padding: 18px;
+      }
+
+      .rs-field{
+        margin-bottom: 12px;
+      }
+
+      .rs-label{
+        display:block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 6px;
+      }
+
+      .rs-input{
+        width:100%;
+        padding: 12px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(15,76,129,0.20);
+        background: #fff;
+        outline: none;
+        font-size: 14px;
+        transition: .2s;
+      }
+      .rs-input:focus{
+        border-color: rgba(37,99,235,0.7);
+        box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+      }
+
+      .rs-row{
+        display:flex;
+        gap: 10px;
+      }
+      .rs-row .rs-field{ flex:1; }
+
+      .rs-toggle{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #0f172a;
+  cursor: pointer;
+}
+    .rs-toggle input{
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+.rs-toggle label{
+  cursor: pointer;
+  user-select: none;
+  line-height: 1;
+}
+
+      .rs-contact{
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        background: rgba(15,76,129,0.06);
+        border: 1px solid rgba(15,76,129,0.10);
+        font-size: 12.5px;
+        color: #0f4c81;
+        line-height: 1.35;
+      }
+      .rs-contact strong{ font-weight: 700; }
+
+      .rs-actions{
+        display:flex;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .rs-btn{
+        flex:1;
+        padding: 12px;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 14px;
+        transition: .2s;
+      }
+      .rs-btn-primary{
+        color:#fff;
+        background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      }
+      .rs-btn-primary:hover{ transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,0.15); }
+
+      .rs-btn-ghost{
+        background: rgba(15,76,129,0.08);
+        color:#0f4c81;
+      }
+      .rs-btn-ghost:hover{ background: rgba(15,76,129,0.12); }
+
+      .rs-error{
+        display:none;
+        margin-top: 12px;
+        text-align:center;
+        font-size: 13px;
+        color: #dc2626;
+        font-weight: 600;
+      }
+
+      .rs-shake{
+        animation: rsShake .35s ease;
+      }
+      @keyframes rsShake{
+        0%,100%{ transform: translateX(0); }
+        20%{ transform: translateX(-8px); }
+        40%{ transform: translateX(8px); }
+        60%{ transform: translateX(-6px); }
+        80%{ transform: translateX(6px); }
+      }
+    </style>
+
+    <div class="rs-login-overlay" role="dialog" aria-modal="true">
+      <div class="rs-login-card" id="rsCard">
+        <div class="rs-login-head">
+          <p class="rs-login-title">Agreement Access</p>
+          <p class="rs-login-sub">Enter your details to continue</p>
+        </div>
+
+        <div class="rs-login-body">
+          <div class="rs-row">
+            <div class="rs-field">
+              <label class="rs-label" for="rs-name">Full Name</label>
+              <input class="rs-input" type="text" id="rs-name" placeholder="Enter your name">
+            </div>
+            <div class="rs-field">
+              <label class="rs-label" for="rs-phone">Phone Number</label>
+              <input class="rs-input" type="tel" id="rs-phone" placeholder="+91 XXXXX XXXXX">
+            </div>
+          </div>
+
+          <div class="rs-field">
+            <label class="rs-label" for="rs-password">Access Password</label>
+            <input class="rs-input" type="password" id="rs-password" placeholder="Enter password">
+          </div>
+
+          <div class="rs-toggle">
+            <input type="checkbox" id="rs-toggle">
+            <label for="rs-toggle">Show password</label>
+          </div>
+
+          <div class="rs-actions">
+            <button class="rs-btn rs-btn-ghost" id="rs-reset" type="button">Clear</button>
+            <button class="rs-btn rs-btn-primary" id="rs-submit" type="button">Continue</button>
+          </div>
+
+          <div class="rs-error" id="rs-error">Please enter valid details and correct password</div>
+
+          <div class="rs-contact">
+            If you want the access password, please contact an RS Home Care team member.<br>
+            Phone: <strong>+91 7550052799</strong><br>
+            Email: <strong>rshomecaremaduraiofficial@gmail.com</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  const card = overlay.querySelector("#rsCard");
+  const nameInput = overlay.querySelector("#rs-name");
+  const phoneInput = overlay.querySelector("#rs-phone");
+  const passwordInput = overlay.querySelector("#rs-password");
+  const toggle = overlay.querySelector("#rs-toggle");
+  const submitBtn = overlay.querySelector("#rs-submit");
+  const resetBtn = overlay.querySelector("#rs-reset");
+  const errorEl = overlay.querySelector("#rs-error");
+
+  const showError = () => {
+    errorEl.style.display = "block";
+    card.classList.remove("rs-shake");
+    void card.offsetWidth; // restart animation
+    card.classList.add("rs-shake");
+  };
+
+  toggle.addEventListener("change", () => {
+    passwordInput.type = toggle.checked ? "text" : "password";
+  });
+
+  resetBtn.addEventListener("click", () => {
+    nameInput.value = "";
+    phoneInput.value = "";
+    passwordInput.value = "";
+    toggle.checked = false;
+    passwordInput.type = "password";
+    errorEl.style.display = "none";
+    nameInput.focus();
+  });
+
+  const validate = () => {
+    const ok =
+      nameInput.value.trim().length >= 2 &&
+      phoneInput.value.trim().length >= 6 &&
+      passwordInput.value === PAGE_PASSWORD;
+
+    if (ok) {
+      sessionStorage.setItem(STORAGE_KEY, "true");
+      overlay.remove();
+    } else {
+      showError();
+    }
+  };
+
+  submitBtn.addEventListener("click", validate);
+
+  // Enter key submits
+  [nameInput, phoneInput, passwordInput].forEach(el => {
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") validate();
+    });
+  });
+
+  // Autofocus
+  setTimeout(() => nameInput.focus(), 50);
+})();
+// ===== AGREEMENT PASSWORD POPUP WORKING CODE =====
+const AGREEMENT_PASSWORD = "RShomecare"; // change if needed
+let currentPDF = "";
+let currentTitle = "";
+let attempts = 0;
+
+function requestPassword(file, title) {
+  currentPDF = file;
+  currentTitle = title;
+
+  const overlay = document.getElementById("passwordOverlay");
+  const input = document.getElementById("passwordInput");
+  const error = document.getElementById("passwordError");
+
+  input.value = "";
+  error.style.display = "none";
+  overlay.classList.add("active");
+  setTimeout(() => input.focus(), 50);
+}
+
+function submitPassword() {
+  const input = document.getElementById("passwordInput");
+  const error = document.getElementById("passwordError");
+  const overlay = document.getElementById("passwordOverlay");
+
+  if (input.value !== AGREEMENT_PASSWORD) {
+    attempts++;
+    error.style.display = "block";
+
+    if (attempts >= 3) {
+      alert("Too many attempts. Please contact RS Home Care.");
+      overlay.classList.remove("active");
+      attempts = 0;
+    }
+    return;
+  }
+
+  attempts = 0;
+  overlay.classList.remove("active");
+
+  // ✅ Open in your modal viewer
+  openPDF(currentPDF, currentTitle);
+}
+
+// Buttons / Enter key
+document.getElementById("passwordSubmit").addEventListener("click", submitPassword);
+document.getElementById("passwordInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") submitPassword();
+});
+/* OPEN PDF */
+function openPDF(file, title){
+  currentPDF = file;
+  document.getElementById("pdfViewer").src = file;
+  document.getElementById("pdfTitle").innerText = title;
+  document.getElementById("pdfModal").style.display = "flex";
+}
+
+/* DOWNLOAD */
+function downloadPDF(){
+  const a = document.createElement("a");
+  a.href = currentPDF;
+  a.download = currentPDF.split("/").pop();
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+/* CLOSE */
+function closePDF(){
+  document.getElementById("pdfModal").style.display = "none";
+  document.getElementById("pdfViewer").src = "";
+}
+
+/* SIGNATURE */
+const canvas = document.getElementById("signature");
+const ctx = canvas.getContext("2d");
+
+let drawing = false;
+let lastX = 0;
+let lastY = 0;
+
+/* High DPI support */
+function resizeCanvas(){
+  const ratio = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * ratio;
+  canvas.height = rect.height * ratio;
+  ctx.scale(ratio, ratio);
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#000";
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+/* Get position */
+function getPos(e){
+  const rect = canvas.getBoundingClientRect();
+  const touch = e.touches ? e.touches[0] : e;
+  return {
+    x: touch.clientX - rect.left,
+    y: touch.clientY - rect.top
+  };
+}
+
+/* Start drawing */
+function start(e){
+  drawing = true;
+  const pos = getPos(e);
+  lastX = pos.x;
+  lastY = pos.y;
+}
+
+/* Draw smoothly */
+function draw(e){
+  if(!drawing) return;
+  e.preventDefault();
+  const pos = getPos(e);
+  ctx.beginPath();
+  ctx.moveTo(lastX, lastY);
+  ctx.lineTo(pos.x, pos.y);
+  ctx.stroke();
+  lastX = pos.x;
+  lastY = pos.y;
+}
+
+/* Stop */
+function stop(){
+  drawing = false;
+}
+
+canvas.addEventListener("mousedown", start);
+canvas.addEventListener("mousemove", draw);
+canvas.addEventListener("mouseup", stop);
+canvas.addEventListener("mouseleave", stop);
+
+canvas.addEventListener("touchstart", start, {passive:false});
+canvas.addEventListener("touchmove", draw, {passive:false});
+canvas.addEventListener("touchend", stop);
+
+function clearSignature(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+
+function isSignatureEmpty(){
+  const blank = document.createElement("canvas");
+  blank.width = canvas.width;
+  blank.height = canvas.height;
+  return canvas.toDataURL() === blank.toDataURL();
+}
+function showFileName(input){
+  const preview = document.getElementById("filePreview");
+  const label = document.getElementById("fileLabel");
+
+  if(!input.files || !input.files[0]){
+    preview.innerHTML = "";
+    label.innerText = "📎 Upload Image or PDF Agreement";
+    return;
+  }
+
+  const file = input.files[0];
+  label.innerText = "✔ File Selected";
+
+  // IMAGE PREVIEW
+  if(file.type.startsWith("image/")){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      preview.innerHTML = `
+        <strong>Selected Image:</strong> ${file.name}<br><br>
+        <img src="${e.target.result}"
+             style="max-width:100%;border-radius:12px;
+             box-shadow:0 8px 20px rgba(0,0,0,.15)">
+      `;
+    };
+    reader.readAsDataURL(file);
+  }
+  else{
+    preview.innerHTML = `
+      <strong>Selected File:</strong> ${file.name}
+    `;
+  }
+}
+/* SUBMIT */
+function submitForm(){
+  if(!agree.checked || !doc.files.length){
+    errorMsg.style.display="block";
+    errorMsg.innerText="Please agree and upload signed document";
+    return;
+  }
+
+  errorMsg.style.display="none";
+
+  canvas.toBlob(function(blob){
+    const fd = new FormData();
+
+   fd.append("name", document.getElementById("name").value);
+   fd.append("phone", document.getElementById("phone").value);
+   fd.append("message", document.getElementById("message").value);
+
+    // REAL IMAGE FILE
+    fd.append("Signature", blob, "signature.png");
+
+    // Optional uploaded agreement
+    if(doc.files[0]){
+      fd.append("Agreement File", doc.files[0]);
+      fd.append("signed_date", new Date().toLocaleString());
+    }
+
+    fd.append("_subject", "New Digital Agreement – RS Home Care");
+    fd.append("_captcha", "false");
+
+    fetch("https://formsubmit.co/rshomecaremaduraiofficial@gmail.com", {
+      method: "POST",
+      body: fd
+    }).then(() => {
+      alert(`
+Thank you for signing with RS Home Care.
+
+✔ Agreement received
+✔ Digital signature recorded
+✔ Confirmation will be sent to you
+
+For support: +91 7550052799
+`);
+      location.reload();
+    });
+  });
+}
+</script>
+<footer class="rs-footer">
+  © 2026 RS Home Care Pvt Ltd  
+Digital Agreement System • ISO-Style Workflow
+</footer>
+</body>
+</html>
